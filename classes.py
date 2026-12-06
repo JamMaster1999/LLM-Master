@@ -101,6 +101,7 @@ class ModelRegistry:
         "claude-opus-4-8": ModelConfig(5.00, 25.00, 0.50, 4000),
         "claude-sonnet-5": ModelConfig(3.00, 15.00, 0.30, 4000),
         "claude-opus-5-5": ModelConfig(4.00, 20.00, 0.20, 4000),
+        "claude-haiku-5-5": ModelConfig(0.10, 0.50, 0.01, 4000),
         "claude-sonnet-5-5": ModelConfig(2.00, 10.00, 0.20, 4000),
 
         # Gemini Models
@@ -117,6 +118,8 @@ class ModelRegistry:
         # Introductory prices; 3.8 Flash goes to 1.5 / 7.5 / 0.15 on 2027-01-01, 4 Argon to 4 / 20 / 0.2 on 2026-12-01
         "googleai:gemini-3.8-flash": ModelConfig(0.75, 3.75, 0.075, 20000),
         "googleai:gemini-4-argon": ModelConfig(2, 10, 0.1, 2000),
+        "googleai:gemini-4-hydrogen": ModelConfig(1.5, 7.5, 0.075, 20000),
+        "googleai:gemini-4-neon": ModelConfig(3, 15, 0.15, 2000),
         "googleai:gemini-3-flash-preview": ModelConfig(0.5, 3, 0.05, 20000),
         "googleai:gemini-2.5-flash-image": ModelConfig(0.3, 0.039, None, 5000),
         "googleai:gemini-3-pro-image": ModelConfig(2, 0.134, None, 2000),

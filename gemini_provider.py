@@ -37,7 +37,7 @@ class GoogleGenAIProvider(BaseLLMProvider):
     _BACKEND_PREFIXES = {"vertex": "vertex", "vertexai": "vertex", "googleai": "googleai", "google": "googleai"}
     _DEFAULT_BACKEND = "googleai"
     _REASONING_EFFORT_MAP = {"none": 0, "low": 512, "medium": 2048, "high": 8192}
-    # Gemini 3 uses thinking_level instead of thinking_budget
+    # Gemini 3 and 4 use thinking_level instead of thinking_budget
     _GEMINI3_THINKING_LEVEL_MAP = {"none": "minimal", "low": "low", "medium": "medium", "high": "high"}
     _TIMEOUT_BY_REASONING_EFFORT = {"none": 180, "low": 180, "medium": 300, "high": 600}
 
@@ -303,15 +303,15 @@ class GoogleGenAIProvider(BaseLLMProvider):
 
         reasoning = kwargs.pop("reasoning", None)
         reasoning_effort = kwargs.pop("reasoning_effort", None)
-        is_gemini3 = "gemini-3" in model.lower()
+        uses_thinking_level = any(family in model.lower() for family in ("gemini-3", "gemini-4"))
         if isinstance(reasoning, dict) and "thinking_budget" in reasoning:
-            if is_gemini3:
+            if uses_thinking_level:
                 config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level="high")
             else:
                 config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=reasoning["thinking_budget"])
         elif reasoning_effort:
             effort = reasoning_effort.lower()
-            if is_gemini3:
+            if uses_thinking_level:
                 thinking_level = self._GEMINI3_THINKING_LEVEL_MAP.get(effort, "high")
                 config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=thinking_level)
             else:
