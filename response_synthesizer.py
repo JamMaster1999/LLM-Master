@@ -102,6 +102,13 @@ class QueryLLM:
                         logger.warning(f"All retries failed, falling back to {fallback_model}")
                         return await self._try_fallback(fallback_model, messages, stream, moderation, fallback_config, **kwargs)
                     raise
+            except Exception:
+                # Providers let raw SDK errors (rate limits, timeouts) through; treat them like any other failure.
+                if attempt >= self.MAX_RETRIES:
+                    if fallback_provider and fallback_model and not _is_fallback:
+                        logger.warning(f"All retries failed, falling back to {fallback_model}")
+                        return await self._try_fallback(fallback_model, messages, stream, moderation, fallback_config, **kwargs)
+                    raise
 
     async def async_query(
         self,
