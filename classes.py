@@ -118,6 +118,7 @@ class ModelRegistry:
         # Introductory prices; 3.8 Flash goes to 1.5 / 7.5 / 0.15 on 2027-01-01, 4 Argon to 4 / 20 / 0.2 on 2026-12-01
         "googleai:gemini-3.8-flash": ModelConfig(0.75, 3.75, 0.075, 20000),
         "googleai:gemini-4-argon": ModelConfig(2, 10, 0.1, 2000),
+        "googleai:gemini-4-carbon": ModelConfig(4, 20, 0.2, 2000),
         "googleai:gemini-4-hydrogen": ModelConfig(1.5, 7.5, 0.075, 20000),
         "googleai:gemini-4-neon": ModelConfig(3, 15, 0.15, 2000),
         "googleai:gemini-3-flash-preview": ModelConfig(0.5, 3, 0.05, 20000),
